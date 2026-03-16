@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrónica — El Cartero</title>
+<link rel="stylesheet" href="cartero-base.css">
+<link rel="stylesheet" href="categoria.css">
+</head>
+<body>
+
+<nav>
+  <a href="inicio.html" class="nav-brand">
+    <div class="nav-brand-icon">📬</div>
+    <div class="nav-brand-name">El <span>Cartero</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="#" class="active">Electrónica</a></li>
+    <li><a href="#">Salud</a></li>
+    <li><a href="#">Belleza</a></li>
+    <li><a href="#">Hogar</a></li>
+    <li><a href="#" style="color:var(--red);font-weight:700;">🔥 Ofertas</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search-box">
+      <span style="color:var(--muted);font-size:.9rem;">🔍</span>
+      <input type="text" placeholder="Buscar productos...">
+    </div>
+    <button class="icon-btn">♡</button>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="inicio.html">Inicio</a>
+  <span>›</span>
+  <span class="current">Electrónica</span>
+</div>
+
+<div class="page-header">
+  <div class="ph-left">
+    <h1>⚡ Electrónica</h1>
+    <p>320 productos encontrados</p>
+  </div>
+  <div class="ph-right">
+    <select class="sort-select">
+      <option>Más relevantes</option>
+      <option>Precio: menor a mayor</option>
+      <option>Precio: mayor a menor</option>
+      <option>Mejor valorados</option>
+      <option>Más nuevos</option>
+    </select>
+    <div class="view-toggle">
+      <button class="vtbtn on" onclick="setView('grid',this)">⊞</button>
+      <button class="vtbtn" onclick="setView('list',this)">☰</button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-card reveal">
+      <p class="sb-title">Categorías</p>
+      <ul class="cat-list">
+        <li><a href="#" class="active">⚡ Electrónica <span class="cnt">320</span></a></li>
+        <li><a href="#">💊 Salud <span class="cnt">180</span></a></li>
+        <li><a href="#">✨ Belleza <span class="cnt">240</span></a></li>
+        <li><a href="#">🏠 Hogar <span class="cnt">195</span></a></li>
+        <li><a href="#">👗 Moda <span class="cnt">280</span></a></li>
+      </ul>
+    </div>
+
+    <!-- Price — FIXED: compact inputs with separator -->
+    <div class="sidebar-card reveal d1">
+      <p class="sb-title">Precio</p>
+      <div class="price-range">
+        <div class="range-inputs">
+          <input class="range-inp" type="text" placeholder="$ Mín" value="0">
+          <span class="range-sep">—</span>
+          <input class="range-inp" type="text" placeholder="$ Máx" value="500">
+        </div>
+        <input class="range-slider" type="range" min="0" max="500" value="300">
+      </div>
+    </div>
+
+    <div class="sidebar-card reveal d2">
+      <p class="sb-title">Marca</p>
+      <div class="check-list">
+        <label class="check-item"><input type="checkbox" checked><label>Apple</label><span class="check-cnt">(48)</span></label>
+        <label class="check-item"><input type="checkbox"><label>Samsung</label><span class="check-cnt">(62)</span></label>
+        <label class="check-item"><input type="checkbox"><label>Sony</label><span class="check-cnt">(35)</span></label>
+        <label class="check-item"><input type="checkbox"><label>JBL</label><span class="check-cnt">(27)</span></label>
+        <label class="check-item"><input type="checkbox"><label>Xiaomi</label><span class="check-cnt">(44)</span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-card reveal d3">
+      <p class="sb-title">Valoración</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="star-row"><span class="stars-gold">★★★★★</span><span class="star-val">5 estrellas (124)</span></div>
+        <div class="star-row"><span class="stars-gold">★★★★</span><span style="color:var(--sand);">★</span><span class="star-val">4+ (203)</span></div>
+        <div class="star-row"><span class="stars-gold">★★★</span><span style="color:var(--sand);">★★</span><span class="star-val">3+ (89)</span></div>
+      </div>
+    </div>
+
+    <button class="btn-apply reveal d4">Aplicar filtros</button>
+    <button class="btn-clear reveal d4">Limpiar filtros</button>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <main>
+    <div class="active-filters reveal">
+      <span class="af-label">Filtros activos:</span>
+      <div class="af-chip">Apple <button>×</button></div>
+      <div class="af-chip">$0 – $300 <button>×</button></div>
+      <div class="af-chip">5 estrellas <button>×</button></div>
+    </div>
+
+    <div class="prods-grid" id="prodGrid">
+
+      <div class="prod reveal d1">
+        <div class="prod-thumb pth-1">
+          <span>🎧</span>
+          <span class="prod-label lb-hot">−35%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+          <div class="prod-stars"><span class="stars-y">★★★★★</span> (124)</div>
+          <p class="prod-name">Auriculares Noise Cancelling Pro Max</p>
+          <p class="prod-desc" style="display:none;">Sonido premium con cancelación activa de ruido. Hasta 30h de batería.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$129.00</span>
+              <span class="prod-price-now">$83.99</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d2">
+        <div class="prod-thumb pth-2">
+          <span>⌚</span>
+          <span class="prod-label lb-new">Nuevo</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+          <div class="prod-stars"><span class="stars-y">★★★★★</span> (47)</div>
+          <p class="prod-name">Smartwatch Fitness Pro Series 5</p>
+          <p class="prod-desc" style="display:none;">Monitor de salud, GPS integrado, resistente al agua, 7 días de batería.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block"><span class="prod-price-now">$119.00</span></div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d3">
+        <div class="prod-thumb pth-3">
+          <span>📱</span>
+          <span class="prod-label lb-off">−20%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+          <div class="prod-stars"><span class="stars-y">★★★★</span>☆ (88)</div>
+          <p class="prod-name">Cargador Inalámbrico 15W</p>
+          <p class="prod-desc" style="display:none;">Carga rápida compatible con Qi. Diseño minimalista.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$35.00</span>
+              <span class="prod-price-now">$28.00</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d1">
+        <div class="prod-thumb pth-4">
+          <span>🖥️</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+          <div class="prod-stars"><span class="stars-y">★★★★★</span> (62)</div>
+          <p class="prod-name">Monitor Curvo 27" 144Hz 1ms</p>
+          <p class="prod-desc" style="display:none;">Resolución QHD, panel IPS, perfecto para gaming y trabajo.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block"><span class="prod-price-now">$249.00</span></div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d2">
+        <div class="prod-thumb pth-5">
+          <span>🎮</span>
+          <span class="prod-label lb-hot">−15%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+          <div class="prod-stars"><span class="stars-y">★★★★</span>☆ (201)</div>
+          <p class="prod-name">Control Inalámbrico Gaming RGB</p>
+          <p class="prod-desc" style="display:none;">Compatible PC, PS y móvil. Vibración háptica, 20h de batería.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$65.00</span>
+              <span class="prod-price-now">$55.25</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d3">
+        <div class="prod-thumb pth-6">
+          <span>💡</span>
+          <span class="prod-label lb-off">−25%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+          <div class="prod-stars"><span class="stars-y">★★★★</span>☆ (55)</div>
+          <p class="prod-name">Bombillos LED Smart WiFi Pack x4</p>
+          <p class="prod-desc" style="display:none;">16M de colores, compatible con Alexa y Google Home.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$48.00</span>
+              <span class="prod-price-now">$36.00</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pagination reveal">
+      <button class="pg-btn arrow">‹</button>
+      <button class="pg-btn on">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <span class="pg-dots">...</span>
+      <button class="pg-btn">12</button>
+      <button class="pg-btn arrow">›</button>
+    </div>
+  </main>
+</div>
+
+<script>
+function setView(type, btn) {
+  document.querySelectorAll('.vtbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const grid = document.getElementById('prodGrid');
+  if (type === 'list') {
+    grid.classList.add('list-view');
+    grid.querySelectorAll('.prod-desc').forEach(d => d.style.display = 'block');
+    grid.querySelectorAll('.prod-cart-btn').forEach(b => b.textContent = '🛒 Pedir');
+  } else {
+    grid.classList.remove('list-view');
+    grid.querySelectorAll('.prod-desc').forEach(d => d.style.display = 'none');
+    grid.querySelectorAll('.prod-cart-btn').forEach(b => b.textContent = '+');
+  }
+}
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

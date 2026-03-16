@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Cartero — Tienda Online</title>
+<link rel="stylesheet" href="cartero-base.css">
+<link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="inicio.html" class="nav-brand">
+    <div class="nav-brand-icon">📬</div>
+    <div class="nav-brand-name">El <span>Cartero</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="inicio.html" class="active">Inicio</a></li>
+    <li><a href="categoria-electronica.html">Electrónica</a></li>
+    <li><a href="categoria-vida.html">Salud</a></li>
+    <li><a href="categoria-belleza.html">Belleza</a></li>
+    <li><a href="#">Hogar</a></li>
+    <li><a href="categoria-electronica.html" style="color:var(--red);font-weight:700;">🔥 Ofertas</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search-box">
+      <span style="color:var(--muted);font-size:0.9rem;">🔍</span>
+      <input type="text" placeholder="Buscar productos...">
+    </div>
+    <button class="icon-btn">♡</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shape hbs1"></div>
+  <div class="hero-bg-shape hbs2"></div>
+
+  <div class="hero-left">
+    <div class="hero-pill">
+      <div class="hero-pill-dot">🎉</div>
+      <span>Nuevos productos cada semana</span>
+    </div>
+    <h1 class="hero-h1">
+      Tu tienda<br>
+      de <span class="red">todo</span> lo<br>
+      que <span class="underline-word">necesitas</span>
+    </h1>
+    <p class="hero-sub">
+      Electrónica, salud, belleza, hogar y mucho más. Encuentra todo en un solo lugar con los mejores precios y envío rápido a tu puerta.
+    </p>
+    <div class="hero-btns">
+      <a href="categoria-electronica.html" class="btn-main">Explorar tienda →</a>
+      <a href="#" class="btn-sec">Ver ofertas 🔥</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num">20K<sup>+</sup></span>
+        <span class="hstat-label">Clientes felices</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-num">1.5K<sup>+</sup></span>
+        <span class="hstat-label">Productos</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-num">4.9<sup>★</sup></span>
+        <span class="hstat-label">Valoración media</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card-main">
+      <div class="hcm-img">🎧</div>
+      <span class="hcm-tag">Más vendido</span>
+      <p class="hcm-name">Auriculares Wireless Pro</p>
+      <div class="hcm-footer">
+        <span class="hcm-price">$89.99</span>
+        <button class="hcm-add" onclick="window.location='pedido.html'">+</button>
+      </div>
+    </div>
+    <div class="hero-card-sm hcs1">
+      <div class="hcs-icon green">💊</div>
+      <div class="hcs-info">
+        <span class="hcs-name">Vitaminas C+D</span>
+        <span class="hcs-price">$24.99</span>
+      </div>
+    </div>
+    <div class="hero-card-sm hcs2">
+      <div class="hcs-icon pink">💄</div>
+      <div class="hcs-info">
+        <span class="hcs-name">Sérum Facial</span>
+        <span class="hcs-price">$38.00</span>
+      </div>
+    </div>
+    <div class="hero-badge-delivery">
+      <span class="hbd-icon">🚚</span>
+      <div class="hbd-text">
+        <span class="hbd-main">Envío express</span>
+        <span class="hbd-sub">Llega mañana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <div class="strip-item hi"><span>🔥 Envío gratis en pedidos +$49</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Electrónica</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Salud & Bienestar</span><span class="strip-dot"></span></div>
+    <div class="strip-item hi"><span>✨ Hasta 40% de descuento hoy</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Belleza</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Hogar & Deco</span><span class="strip-dot"></span></div>
+    <div class="strip-item hi"><span>🔒 Pago contra entrega disponible</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Moda & Ropa</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Tecnología</span><span class="strip-dot"></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="strip-item hi"><span>🔥 Envío gratis en pedidos +$49</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Electrónica</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Salud & Bienestar</span><span class="strip-dot"></span></div>
+    <div class="strip-item hi"><span>✨ Hasta 40% de descuento hoy</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Belleza</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Hogar & Deco</span><span class="strip-dot"></span></div>
+    <div class="strip-item hi"><span>🔒 Pago contra entrega disponible</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Moda & Ropa</span><span class="strip-dot"></span></div>
+    <div class="strip-item"><span>Tecnología</span><span class="strip-dot"></span></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="wrap">
+  <div class="row-header reveal">
+    <div>
+      <p class="section-eyebrow">Explorar</p>
+      <h2 class="section-title">Categorías</h2>
+    </div>
+    <a href="categoria-electronica.html" class="view-all">Ver todas →</a>
+  </div>
+  <div class="cats-grid">
+    <a href="categoria-electronica.html" class="cat-card cc-elec reveal d1" style="text-decoration:none;color:inherit;">
+      <div class="cat-glow"></div>
+      <span class="cat-chip">320+</span>
+      <div class="cat-emoji-wrap">⚡</div>
+      <p class="cat-card-name">Electrónica</p>
+      <p class="cat-card-count">Gadgets, audio, cables y más</p>
+    </a>
+    <a href="categoria-vida.html" class="cat-card cc-salud reveal d2" style="text-decoration:none;color:inherit;">
+      <div class="cat-glow"></div>
+      <span class="cat-chip">180+</span>
+      <div class="cat-emoji-wrap">💊</div>
+      <p class="cat-card-name">Salud</p>
+      <p class="cat-card-count">Vitaminas, suplementos y más</p>
+    </a>
+    <a href="categoria-belleza.html" class="cat-card cc-belleza reveal d3" style="text-decoration:none;color:inherit;">
+      <div class="cat-glow"></div>
+      <span class="cat-chip">240+</span>
+      <div class="cat-emoji-wrap">✨</div>
+      <p class="cat-card-name">Belleza</p>
+      <p class="cat-card-count">Skincare, maquillaje y más</p>
+    </a>
+    <a href="#" class="cat-card cc-hogar reveal d4" style="text-decoration:none;color:inherit;">
+      <div class="cat-glow"></div>
+      <span class="cat-chip">195+</span>
+      <div class="cat-emoji-wrap">🏠</div>
+      <p class="cat-card-name">Hogar</p>
+      <p class="cat-card-count">Cocina, deco y más</p>
+    </a>
+    <a href="#" class="cat-card cc-tech reveal d5" style="text-decoration:none;color:inherit;">
+      <div class="cat-glow"></div>
+      <span class="cat-chip">150+</span>
+      <div class="cat-emoji-wrap">👗</div>
+      <p class="cat-card-name">Moda</p>
+      <p class="cat-card-count">Ropa, calzado y accesorios</p>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<div class="products-wrap">
+  <div class="row-header reveal">
+    <div>
+      <p class="section-eyebrow">Destacados</p>
+      <h2 class="section-title">Más vendidos</h2>
+    </div>
+    <a href="categoria-electronica.html" class="view-all">Ver todo →</a>
+  </div>
+  <div class="filter-row">
+    <button class="ftag on" onclick="toggleFilter(this)">Todos</button>
+    <button class="ftag" onclick="toggleFilter(this)">⚡ Electrónica</button>
+    <button class="ftag" onclick="toggleFilter(this)">💊 Salud</button>
+    <button class="ftag" onclick="toggleFilter(this)">✨ Belleza</button>
+    <button class="ftag" onclick="toggleFilter(this)">🏠 Hogar</button>
+    <button class="ftag" onclick="toggleFilter(this)">🔥 Ofertas</button>
+  </div>
+  <div class="prods-grid">
+    <!-- 1 -->
+    <div class="prod reveal d1" data-cat="elec">
+      <div class="prod-thumb pth-1">
+        <span>🎧</span>
+        <span class="prod-label lb-hot">−35%</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+        <p class="prod-stars"><span class="stars-y">★★★★★</span> (124)</p>
+        <p class="prod-name">Auriculares Noise Cancelling Pro Max</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-old">$129.00</span>
+            <span class="prod-price-now">$83.99</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="prod reveal d2" data-cat="salud">
+      <div class="prod-thumb pth-2">
+        <span>💊</span>
+        <span class="prod-label lb-new">Nuevo</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-salud">💊 Salud</p>
+        <p class="prod-stars"><span class="stars-y">★★★★★</span> (89)</p>
+        <p class="prod-name">Pack Vitaminas C + D3 — 60 días</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-now">$34.99</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="prod reveal d3" data-cat="belleza">
+      <div class="prod-thumb pth-3">
+        <span>💄</span>
+        <span class="prod-label lb-off">Popular</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-belleza">✨ Belleza</p>
+        <p class="prod-stars"><span class="stars-y">★★★★☆</span> (203)</p>
+        <p class="prod-name">Sérum Facial Vitamina C 30ml</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-old">$61.00</span>
+            <span class="prod-price-now">$52.00</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="prod reveal d4" data-cat="hogar">
+      <div class="prod-thumb pth-4">
+        <span>☕</span>
+        <span class="prod-label lb-hot">−20%</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-hogar">🏠 Hogar</p>
+        <p class="prod-stars"><span class="stars-y">★★★★★</span> (61)</p>
+        <p class="prod-name">Cafetera Espresso Automática</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-old">$95.00</span>
+            <span class="prod-price-now">$76.00</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="prod reveal d1" data-cat="elec">
+      <div class="prod-thumb pth-5">
+        <span>⌚</span>
+        <span class="prod-label lb-new">Nuevo</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-elec">⚡ Electrónica</p>
+        <p class="prod-stars"><span class="stars-y">★★★★★</span> (47)</p>
+        <p class="prod-name">Smartwatch Fitness Pro Series 5</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-now">$119.00</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="prod reveal d2" data-cat="belleza">
+      <div class="prod-thumb pth-6">
+        <span>🧴</span>
+        <span class="prod-label lb-off">−15%</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-belleza">✨ Belleza</p>
+        <p class="prod-stars"><span class="stars-y">★★★★☆</span> (312)</p>
+        <p class="prod-name">Crema Hidratante 24h con SPF 50</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-old">$44.00</span>
+            <span class="prod-price-now">$37.40</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 7 -->
+    <div class="prod reveal d3" data-cat="salud">
+      <div class="prod-thumb pth-7">
+        <span>🏋️</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-salud">💊 Salud</p>
+        <p class="prod-stars"><span class="stars-y">★★★★★</span> (78)</p>
+        <p class="prod-name">Proteína Whey Chocolate 2kg</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-now">$69.99</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+    <!-- 8 -->
+    <div class="prod reveal d4" data-cat="hogar">
+      <div class="prod-thumb pth-8">
+        <span>💡</span>
+        <span class="prod-label lb-hot">−25%</span>
+        <button class="prod-wish-btn">♡</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat pcat-hogar">🏠 Hogar</p>
+        <p class="prod-stars"><span class="stars-y">★★★★☆</span> (55)</p>
+        <p class="prod-name">Bombillo LED Smart WiFi Pack x4</p>
+        <div class="prod-bottom">
+          <div class="prod-price-block">
+            <span class="prod-price-old">$48.00</span>
+            <span class="prod-price-now">$36.00</span>
+          </div>
+          <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BANNERS -->
+<div class="banners" style="padding-top:80px;">
+  <div class="banner banner-a reveal">
+    <div class="bn-circle bnc1"></div>
+    <div class="bn-circle bnc2"></div>
+    <p class="bn-tag">🔥 Oferta del día</p>
+    <h2 class="bn-title">Hasta 40% OFF<br>en Electrónica</h2>
+    <p class="bn-sub">Los mejores gadgets, auriculares, smartwatches y cargadores. Solo por hoy, no te lo pierdas.</p>
+    <button class="bn-btn red" onclick="window.location='categoria-electronica.html'">Ver ofertas →</button>
+    <div class="bn-big">40%</div>
+  </div>
+  <div class="banner banner-b reveal d2">
+    <div class="bn-circle bnc1"></div>
+    <div class="bn-circle bnc2"></div>
+    <p class="bn-tag">💊 Bienestar</p>
+    <h2 class="bn-title">Salud &<br>Belleza</h2>
+    <p class="bn-sub">Suplementos, skincare y todo para sentirte increíble cada día.</p>
+    <button class="bn-btn dark" onclick="window.location='categoria-belleza.html'">Explorar →</button>
+    <div class="bn-big">💪</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features reveal">
+  <div class="feature">
+    <div class="feat-icon fi-red">🚚</div>
+    <div class="feat-text">
+      <h4>Envío gratis</h4>
+      <p>En todos los pedidos mayores a $49. Entrega express disponible.</p>
+    </div>
+  </div>
+  <div class="feature">
+    <div class="feat-icon fi-yellow">↩️</div>
+    <div class="feat-text">
+      <h4>30 días para devolver</h4>
+      <p>Si no estás satisfecho, te devolvemos tu dinero sin preguntas.</p>
+    </div>
+  </div>
+  <div class="feature">
+    <div class="feat-icon fi-green">💵</div>
+    <div class="feat-text">
+      <h4>Pago contra entrega</h4>
+      <p>Paga en efectivo cuando recibas tu pedido. Sin tarjetas necesarias.</p>
+    </div>
+  </div>
+  <div class="feature">
+    <div class="feat-icon fi-blue">💬</div>
+    <div class="feat-text">
+      <h4>Soporte 24/7</h4>
+      <p>Nuestro equipo está disponible para ayudarte en cualquier momento.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="nl-section">
+  <div class="nl-glow nlg1"></div>
+  <div class="nl-glow nlg2"></div>
+  <div class="nl-left reveal">
+    <p class="section-eyebrow">Únete</p>
+    <h2 class="section-title">¡Recibe ofertas<br>exclusivas!</h2>
+    <p>Suscríbete y sé el primero en recibir descuentos especiales, lanzamientos y novedades directamente en tu correo.</p>
+  </div>
+  <div class="nl-form reveal d2">
+    <input class="nl-inp" type="text" placeholder="👤  Tu nombre completo" data-nl="name">
+    <input class="nl-inp" type="email" placeholder="✉️  tu@correo.com" data-nl="email">
+    <button class="nl-cta" onclick="subscribeNewsletter()">Quiero mis descuentos 🎉</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-brand-icon">📬</div>
+        <div class="footer-brand-name">El <span>Cartero</span></div>
+      </div>
+      <p class="footer-desc">Tu tienda de todo. Electrónica, salud, belleza, hogar y más con precios increíbles y envío rápido.</p>
+      <div class="footer-socials">
+        <a href="#" class="soc">📷</a>
+        <a href="#" class="soc">🎵</a>
+        <a href="#" class="soc">▶️</a>
+        <a href="#" class="soc">👤</a>
+      </div>
+    </div>
+    <div>
+      <p class="fcol-title">Tienda</p>
+      <ul class="fcol-links">
+        <li><a href="#">Novedades</a></li>
+        <li><a href="#">Más vendidos</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Marcas</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fcol-title">Ayuda</p>
+      <ul class="fcol-links">
+        <li><a href="#">Rastrear pedido</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">Envíos</a></li>
+        <li><a href="#">Garantías</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fcol-title">Empresa</p>
+      <ul class="fcol-links">
+        <li><a href="#">Quiénes somos</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Términos</a></li>
+        <li><a href="#">Afiliados</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 El Cartero. Todos los derechos reservados.</p>
+    <div class="footer-pays">
+      <span class="pay">VISA</span>
+      <span class="pay">MASTERCARD</span>
+      <span class="pay">PAYPAL</span>
+      <span class="pay">💵 CONTRA ENTREGA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── PRODUCT FILTER ─────────────────────────────
+// Map filter label text → data-cat value on cards
+const FILTER_MAP = {
+  'todos': 'all',
+  '⚡ electrónica': 'elec',
+  '💊 salud': 'salud',
+  '✨ belleza': 'belleza',
+  '🏠 hogar': 'hogar',
+  '🔥 ofertas': 'oferta'
+};
+
+function toggleFilter(el) {
+  document.querySelectorAll('.ftag').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+
+  const key = el.textContent.trim().toLowerCase();
+  const cat = FILTER_MAP[key] || 'all';
+
+  document.querySelectorAll('.prods-grid .prod').forEach(card => {
+    if (cat === 'all') {
+      card.style.display = '';
+    } else {
+      const cardCat = card.dataset.cat || '';
+      card.style.display = cardCat === cat ? '' : 'none';
+    }
+  });
+}
+
+// ── NEWSLETTER FEEDBACK ─────────────────────────
+function subscribeNewsletter() {
+  const nameEl  = document.querySelector('.nl-inp[data-nl="name"]');
+  const emailEl = document.querySelector('.nl-inp[data-nl="email"]');
+  const btn     = document.querySelector('.nl-cta');
+
+  if (!nameEl.value.trim() || !emailEl.value.trim()) {
+    nameEl.style.borderColor  = nameEl.value.trim() ? '' : 'var(--red)';
+    emailEl.style.borderColor = emailEl.value.trim() ? '' : 'var(--red)';
+    return;
+  }
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value);
+  if (!emailOk) { emailEl.style.borderColor = 'var(--red)'; return; }
+
+  btn.textContent = '✅ ¡Suscrito exitosamente!';
+  btn.style.background = '#2e7d32';
+  btn.disabled = true;
+  nameEl.value = '';
+  emailEl.value = '';
+}
+
+// ── WISHLIST TOGGLE ─────────────────────────────
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('prod-wish-btn') || e.target.closest('.prod-wish-btn')) {
+    const btn = e.target.closest('.prod-wish-btn') || e.target;
+    const isWished = btn.textContent.trim() === '♥';
+    btn.textContent = isWished ? '♡' : '♥';
+    btn.style.color = isWished ? '' : 'var(--red)';
+    e.stopPropagation();
+  }
+});
+
+// ── INTERSECTION OBSERVER ───────────────────────
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

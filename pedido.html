@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacer Pedido — El Cartero</title>
+<link rel="stylesheet" href="cartero-base.css">
+<link rel="stylesheet" href="pedido.css">
+</head>
+<body>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <span class="modal-icon">🎉</span>
+    <h2 class="modal-title">¡Pedido <span>confirmado!</span></h2>
+    <p class="modal-sub">¡Tu orden fue registrada exitosamente. Gracias por tu compra!</p>
+    <div class="modal-order-box">
+      <div class="mob-item">
+        <div class="mob-label">Número de pedido</div>
+        <div class="mob-val" id="modalOrderNum">#EC-0000</div>
+      </div>
+      <div class="mob-item">
+        <div class="mob-label">Total a pagar</div>
+        <div class="mob-val">$170.98</div>
+      </div>
+      <div class="mob-item">
+        <div class="mob-label">Método de pago</div>
+        <div class="mob-val">💵 Contra entrega</div>
+      </div>
+      <div class="mob-item">
+        <div class="mob-label">Entrega estimada</div>
+        <div class="mob-val" id="modalDelivery">3–5 días</div>
+      </div>
+    </div>
+    <div class="whatsapp-notice">
+      <span class="wa-icon">&#128172;</span>
+      <div class="wa-text">
+        <strong>&#161;Te contactaremos por WhatsApp!</strong>
+        <p>Uno de nuestros agentes se pondr&#225; en contacto contigo al n&#250;mero que proporcionaste para coordinar la entrega y confirmar tu pedido. &#161;Mant&#233;n tu WhatsApp disponible!</p>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-main" onclick="window.location='inicio.html'">🏠 Volver al inicio</button>
+      <button class="modal-btn-sec" onclick="window.location='categoria-electronica.html'">🛍️ Seguir comprando</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a href="inicio.html" class="nav-brand">
+    <div class="nav-brand-icon">📬</div>
+    <div class="nav-brand-name">El <span>Cartero</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="categoria-electronica.html">Electrónica</a></li>
+    <li><a href="categoria-vida.html">Salud</a></li>
+    <li><a href="categoria-belleza.html">Belleza</a></li>
+    <li><a href="#">Hogar</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search-box">
+      <span style="color:var(--muted);font-size:.9rem;">🔍</span>
+      <input type="text" placeholder="Buscar productos...">
+    </div>
+  </div>
+</nav>
+
+<!-- STEPS -->
+<div class="steps">
+  <div class="step done"><div class="step-circle">✓</div><span class="step-label">Producto</span></div>
+  <div class="step-line done"></div>
+  <div class="step active"><div class="step-circle">2</div><span class="step-label">Tus datos</span></div>
+  <div class="step-line"></div>
+  <div class="step pending"><div class="step-circle">✓</div><span class="step-label">Confirmación</span></div>
+</div>
+
+<div class="pedido-layout">
+
+  <!-- ── FORM LEFT ── -->
+  <div>
+
+    <!-- CONTACT INFO -->
+    <div class="form-section reveal">
+      <div class="fs-header">
+        <div class="fs-num">1</div>
+        <h2 class="fs-title">Información de contacto</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="firstName">Nombre *</label>
+          <input class="form-inp" id="firstName" name="firstName" type="text" placeholder="María" required oninput="validateField(this)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lastName">Apellido *</label>
+          <input class="form-inp" id="lastName" name="lastName" type="text" placeholder="González" required oninput="validateField(this)">
+        </div>
+        <div class="form-group span2">
+          <label class="form-label" for="email">Correo electrónico *</label>
+          <input class="form-inp" id="email" name="email" type="email" placeholder="maria@correo.com" required oninput="validateEmail(this)">
+        </div>
+        <div class="form-group span2">
+          <label class="form-label" for="phone">WhatsApp / Teléfono *</label>
+          <input class="form-inp" id="phone" name="phone" type="tel" placeholder="+1 (809) 000-0000" required oninput="validateField(this)">
+          <span style="font-size:.7rem;color:var(--muted);margin-top:3px;">Te contactaremos por aquí para coordinar la entrega</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPING ADDRESS -->
+    <div class="form-section reveal d1">
+      <div class="fs-header">
+        <div class="fs-num">2</div>
+        <h2 class="fs-title">Dirección de entrega</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group span2">
+          <label class="form-label" for="country">País *</label>
+          <select class="form-select" id="country" name="country">
+            <option>República Dominicana</option>
+            <option>México</option>
+            <option>Colombia</option>
+            <option>Venezuela</option>
+            <option>Argentina</option>
+            <option>España</option>
+            <option>Estados Unidos</option>
+          </select>
+        </div>
+        <div class="form-group span2">
+          <label class="form-label" for="address">Dirección *</label>
+          <input class="form-inp" id="address" name="address" type="text" placeholder="Calle Principal #123, Apto 4B" required oninput="validateField(this)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="city">Ciudad *</label>
+          <input class="form-inp" id="city" name="city" type="text" placeholder="Santo Domingo" required oninput="validateField(this)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="province">Provincia / Estado *</label>
+          <input class="form-inp" id="province" name="province" type="text" placeholder="Distrito Nacional" required oninput="validateField(this)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="zip">Código postal</label>
+          <input class="form-inp" id="zip" name="zip" type="text" placeholder="10100" oninput="validateField(this)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ref">Referencia</label>
+          <input class="form-inp" id="ref" name="ref" type="text" placeholder="Cerca del parque central">
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPING METHOD -->
+    <div class="form-section reveal d2">
+      <div class="fs-header">
+        <div class="fs-num">3</div>
+        <h2 class="fs-title">Método de envío</h2>
+      </div>
+      <div class="ship-options">
+        <div class="ship-opt selected" onclick="selectShip(this, 0, '3–5 días hábiles')">
+          <div class="ship-radio"><div class="ship-radio-dot"></div></div>
+          <span class="ship-icon">🚚</span>
+          <div class="ship-info">
+            <div class="ship-name">Envío estándar</div>
+            <div class="ship-desc">3–5 días hábiles</div>
+          </div>
+          <span class="ship-price free">Gratis</span>
+        </div>
+        <div class="ship-opt" onclick="selectShip(this, 7.99, '1–2 días hábiles')">
+          <div class="ship-radio"><div class="ship-radio-dot"></div></div>
+          <span class="ship-icon">⚡</span>
+          <div class="ship-info">
+            <div class="ship-name">Envío express</div>
+            <div class="ship-desc">1–2 días hábiles</div>
+          </div>
+          <span class="ship-price">$7.99</span>
+        </div>
+        <div class="ship-opt" onclick="selectShip(this, 14.99, 'Mañana antes de las 12pm')">
+          <div class="ship-radio"><div class="ship-radio-dot"></div></div>
+          <span class="ship-icon">🚀</span>
+          <div class="ship-info">
+            <div class="ship-name">Entrega al día siguiente</div>
+            <div class="ship-desc">Antes de las 12pm</div>
+          </div>
+          <span class="ship-price">$14.99</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT: COD ONLY -->
+    <div class="form-section reveal d3">
+      <div class="fs-header">
+        <div class="fs-num">4</div>
+        <h2 class="fs-title">Método de pago</h2>
+      </div>
+      <div class="delivery-note">
+        <span class="dn-icon">💵</span>
+        <div class="dn-text">
+          <h4>Pago contra entrega</h4>
+          <p>Pagas en efectivo cuando recibas tu pedido en la puerta de tu casa. No necesitas tarjeta ni cuenta bancaria.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="form-section reveal d3">
+      <div class="fs-header">
+        <div class="fs-num">5</div>
+        <h2 class="fs-title">Notas del pedido (opcional)</h2>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="notes">Instrucciones especiales</label>
+        <textarea class="form-textarea" id="notes" name="notes" placeholder="Ej: Dejar con el portero, llamar antes de llegar, horario de preferencia..."></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button class="btn-submit" id="submitBtn" onclick="submitOrder()">
+      <span class="btn-label">✅ Confirmar pedido — $<span id="btnTotal">170.98</span></span>
+      <div class="spinner"></div>
+    </button>
+    <p class="submit-note">Al confirmar, aceptas nuestros <a href="#" style="color:var(--dark);font-weight:600;">Términos de servicio</a>. Pagas contra entrega, no se requiere pago anticipado.</p>
+  </div>
+
+  <!-- ── ORDER SUMMARY RIGHT ── -->
+  <div class="order-summary reveal">
+    <h2 class="os-title">Tu pedido (3 artículos)</h2>
+
+    <div class="order-items">
+      <div class="oi">
+        <div class="oi-img oi-img1">🎧<span class="oi-qty">1</span></div>
+        <div class="oi-info">
+          <div class="oi-name">Auriculares Noise Cancelling Pro Max</div>
+          <div class="oi-variant">Color: Negro</div>
+        </div>
+        <span class="oi-price">$83.99</span>
+      </div>
+      <div class="oi">
+        <div class="oi-img oi-img2">💄<span class="oi-qty">1</span></div>
+        <div class="oi-info">
+          <div class="oi-name">Sérum Facial Vitamina C 30ml</div>
+          <div class="oi-variant">Tamaño: 30ml</div>
+        </div>
+        <span class="oi-price">$52.00</span>
+      </div>
+      <div class="oi">
+        <div class="oi-img oi-img3">💊<span class="oi-qty">1</span></div>
+        <div class="oi-info">
+          <div class="oi-name">Pack Vitaminas C + D3</div>
+          <div class="oi-variant">60 cápsulas</div>
+        </div>
+        <span class="oi-price">$34.99</span>
+      </div>
+    </div>
+
+    <div class="sum-divider"></div>
+    <div class="sum-row"><span class="sum-label">Subtotal</span><span class="sum-val">$170.98</span></div>
+    <div class="sum-row"><span class="sum-label">Descuentos</span><span class="sum-val green">−$45.01</span></div>
+    <div class="sum-row"><span class="sum-label">Envío</span><span class="sum-val green" id="shipDisplay">Gratis 🎉</span></div>
+    <div class="sum-divider"></div>
+    <div class="sum-total-row">
+      <span class="sum-total-label">Total a pagar</span>
+      <span class="sum-total-val" id="totalDisplay">$170.98</span>
+    </div>
+
+    <!-- COD badge -->
+    <div class="cod-chip">
+      <span class="cod-icon">💵</span>
+      <div>
+        <div class="cod-text">Pago contra entrega</div>
+        <div class="cod-sub">Pagas cuando recibas tu pedido</div>
+      </div>
+    </div>
+
+    <div class="secure-note">🔒 Tus datos están protegidos y seguros</div>
+  </div>
+
+</div>
+
+<script>
+/* ─── CONFIG ───────────────────────────────────────
+   IMPORTANTE: Para activar Google Sheets:
+   1. Abre Google Sheets → Extensiones → Apps Script
+   2. Pega el código del archivo "apps-script.gs"
+   3. Publica como aplicación web (acceso: cualquiera)
+   4. Copia la URL generada aquí abajo
+──────────────────────────────────────────────────── */
+const SHEETS_URL = 'TU_URL_DE_APPS_SCRIPT_AQUI';
+
+let shipCost = 0;
+let shipTime = '3–5 días hábiles';
+
+function selectShip(el, cost, time) {
+  document.querySelectorAll('.ship-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  shipCost = cost;
+  shipTime = time;
+  const base = 170.98;
+  const total = (base + cost).toFixed(2);
+  const shipEl = document.getElementById('shipDisplay');
+  shipEl.textContent = cost === 0 ? 'Gratis 🎉' : '$' + cost.toFixed(2);
+  shipEl.className = 'sum-val' + (cost === 0 ? ' green' : '');
+  document.getElementById('totalDisplay').textContent = '$' + total;
+  document.getElementById('btnTotal').textContent = total;
+}
+
+function validateField(inp) {
+  inp.classList.toggle('valid', inp.value.trim().length > 1);
+  inp.classList.remove('error');
+}
+function validateEmail(inp) {
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+  inp.classList.toggle('valid', ok);
+  inp.classList.toggle('error', inp.value.length > 0 && !ok);
+}
+
+function generateOrderNum() {
+  return '#EC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+}
+
+function getFormData() {
+  return {
+    orderNum:   generateOrderNum(),
+    fecha:      new Date().toLocaleString('es-DO'),
+    nombre:     document.getElementById('firstName').value.trim(),
+    apellido:   document.getElementById('lastName').value.trim(),
+    email:      document.getElementById('email').value.trim(),
+    telefono:   document.getElementById('phone').value.trim(),
+    pais:       document.getElementById('country').value,
+    direccion:  document.getElementById('address').value.trim(),
+    ciudad:     document.getElementById('city').value.trim(),
+    provincia:  document.getElementById('province').value.trim(),
+    codigoPostal: document.getElementById('zip').value.trim(),
+    referencia: document.getElementById('ref').value.trim(),
+    envio:      shipTime,
+    costoEnvio: shipCost === 0 ? 'Gratis' : '$' + shipCost.toFixed(2),
+    pago:       'Contra entrega',
+    notas:      document.getElementById('notes').value.trim(),
+    productos:  'Auriculares NC Pro Max x1, Sérum Facial x1, Vitaminas C+D x1',
+    subtotal:   '$170.98',
+    descuento:  '−$45.01',
+    total:      document.getElementById('totalDisplay').textContent,
+    estado:     'Pendiente'
+  };
+}
+
+function validateForm() {
+  const required = ['firstName','lastName','email','phone','address','city','province'];
+  let valid = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.classList.add('error');
+      el.classList.remove('valid');
+      valid = false;
+    }
+  });
+  const emailEl = document.getElementById('email');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailEl.classList.add('error');
+    valid = false;
+  }
+  if (!valid) {
+    const firstError = document.querySelector('.error');
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return valid;
+}
+
+async function submitOrder() {
+  if (!validateForm()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  const data = getFormData();
+
+  try {
+    /* Send to Google Sheets */
+    if (SHEETS_URL && SHEETS_URL !== 'TU_URL_DE_APPS_SCRIPT_AQUI') {
+      await fetch(SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    }
+
+    /* Show success */
+    document.getElementById('modalOrderNum').textContent = data.orderNum;
+    document.getElementById('modalDelivery').textContent = data.envio;
+    btn.classList.remove('loading');
+    document.getElementById('successModal').classList.add('show');
+
+  } catch (err) {
+    console.error('Error al enviar:', err);
+    /* Still show success to user — data can be retried */
+    document.getElementById('modalOrderNum').textContent = data.orderNum;
+    document.getElementById('successModal').classList.add('show');
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

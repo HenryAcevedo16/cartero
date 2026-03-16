@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belleza — El Cartero</title>
+<link rel="stylesheet" href="cartero-base.css">
+<link rel="stylesheet" href="categoria.css">
+</head>
+<body>
+
+<nav>
+  <a href="inicio.html" class="nav-brand">
+    <div class="nav-brand-icon">📬</div>
+    <div class="nav-brand-name">El <span>Cartero</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="categoria-electronica.html">Electrónica</a></li>
+    <li><a href="categoria-vida.html">Salud</a></li>
+    <li><a href="categoria-belleza.html" class="active">Belleza</a></li>
+    <li><a href="#">Hogar</a></li>
+    <li><a href="categoria-electronica.html" style="color:var(--red);font-weight:700;">🔥 Ofertas</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search-box">
+      <span style="color:var(--muted);font-size:.9rem;">🔍</span>
+      <input type="text" placeholder="Buscar productos...">
+    </div>
+    <button class="icon-btn">♡</button>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="inicio.html">Inicio</a>
+  <span>›</span>
+  <span class="current">Belleza</span>
+</div>
+
+<div class="page-header">
+  <div class="ph-left">
+    <h1>✨ Belleza</h1>
+    <p>240 productos encontrados</p>
+  </div>
+  <div class="ph-right">
+    <select class="sort-select">
+      <option>Más relevantes</option>
+      <option>Precio: menor a mayor</option>
+      <option>Precio: mayor a menor</option>
+      <option>Mejor valorados</option>
+      <option>Más nuevos</option>
+    </select>
+    <div class="view-toggle">
+      <button class="vtbtn on" onclick="setView('grid',this)">⊞</button>
+      <button class="vtbtn" onclick="setView('list',this)">☰</button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-card reveal">
+      <p class="sb-title">Categorías</p>
+      <ul class="cat-list">
+        <li><a href="categoria-electronica.html">⚡ Electrónica <span class="cnt">320</span></a></li>
+        <li><a href="categoria-vida.html">💊 Salud <span class="cnt">180</span></a></li>
+        <li><a href="categoria-belleza.html" class="active">✨ Belleza <span class="cnt">240</span></a></li>
+        <li><a href="#">🏠 Hogar <span class="cnt">195</span></a></li>
+        <li><a href="#">👗 Moda <span class="cnt">280</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card reveal d1">
+      <p class="sb-title">Precio</p>
+      <div class="price-range">
+        <div class="range-inputs">
+          <input class="range-inp" type="text" placeholder="$ Mín" value="0">
+          <span class="range-sep">—</span>
+          <input class="range-inp" type="text" placeholder="$ Máx" value="200">
+        </div>
+        <input class="range-slider" type="range" min="0" max="200" value="100">
+      </div>
+    </div>
+
+    <div class="sidebar-card reveal d2">
+      <p class="sb-title">Marca</p>
+      <div class="check-list">
+        <label class="check-item"><input type="checkbox" checked><label>L'Oréal</label><span class="check-cnt">(38)</span></label>
+        <label class="check-item"><input type="checkbox"><label>Neutrogena</label><span class="check-cnt">(29)</span></label>
+        <label class="check-item"><input type="checkbox"><label>The Ordinary</label><span class="check-cnt">(22)</span></label>
+        <label class="check-item"><input type="checkbox"><label>Maybelline</label><span class="check-cnt">(45)</span></label>
+        <label class="check-item"><input type="checkbox"><label>CeraVe</label><span class="check-cnt">(18)</span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-card reveal d3">
+      <p class="sb-title">Valoración</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="star-row"><span class="stars-gold">★★★★★</span><span class="star-val">5 estrellas (98)</span></div>
+        <div class="star-row"><span class="stars-gold">★★★★</span><span style="color:var(--sand);">★</span><span class="star-val">4+ (156)</span></div>
+        <div class="star-row"><span class="stars-gold">★★★</span><span style="color:var(--sand);">★★</span><span class="star-val">3+ (42)</span></div>
+      </div>
+    </div>
+
+    <button class="btn-apply reveal d4">Aplicar filtros</button>
+    <button class="btn-clear reveal d4">Limpiar filtros</button>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <main>
+    <div class="active-filters reveal">
+      <span class="af-label">Filtros activos:</span>
+      <div class="af-chip">L'Oréal <button>×</button></div>
+      <div class="af-chip">$0 – $100 <button>×</button></div>
+    </div>
+
+    <div class="prods-grid" id="prodGrid">
+
+      <div class="prod reveal d1">
+        <div class="prod-thumb pth-3">
+          <span>💄</span>
+          <span class="prod-label lb-off">Popular</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-belleza">✨ Belleza</p>
+          <div class="prod-stars"><span class="stars-y">★★★★☆</span> (203)</div>
+          <p class="prod-name">Sérum Facial Vitamina C 30ml</p>
+          <p class="prod-desc" style="display:none;">Ilumina y unifica el tono de tu piel. Con ácido hialurónico y vitamina C al 20%.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$61.00</span>
+              <span class="prod-price-now">$52.00</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d2">
+        <div class="prod-thumb pth-6">
+          <span>🧴</span>
+          <span class="prod-label lb-off">−15%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-belleza">✨ Belleza</p>
+          <div class="prod-stars"><span class="stars-y">★★★★☆</span> (312)</div>
+          <p class="prod-name">Crema Hidratante 24h con SPF 50</p>
+          <p class="prod-desc" style="display:none;">Hidratación profunda todo el día con protección solar. Para todo tipo de piel.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$44.00</span>
+              <span class="prod-price-now">$37.40</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d3">
+        <div class="prod-thumb pth-2">
+          <span>💋</span>
+          <span class="prod-label lb-new">Nuevo</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-belleza">✨ Belleza</p>
+          <div class="prod-stars"><span class="stars-y">★★★★★</span> (87)</div>
+          <p class="prod-name">Labial Mate Larga Duración 24H</p>
+          <p class="prod-desc" style="display:none;">Fórmula ultra pigmentada que dura hasta 24 horas sin retoques. 12 tonos disponibles.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-now">$18.99</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d1">
+        <div class="prod-thumb pth-4">
+          <span>🌿</span>
+          <span class="prod-label lb-hot">−20%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-belleza">✨ Belleza</p>
+          <div class="prod-stars"><span class="stars-y">★★★★★</span> (145)</div>
+          <p class="prod-name">Aceite de Argán Orgánico 100ml</p>
+          <p class="prod-desc" style="display:none;">Nutritivo y reparador para cabello, piel y uñas. 100% puro y natural.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$35.00</span>
+              <span class="prod-price-now">$28.00</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d2">
+        <div class="prod-thumb pth-5">
+          <span>💅</span>
+          <span class="prod-label lb-new">Nuevo</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-belleza">✨ Belleza</p>
+          <div class="prod-stars"><span class="stars-y">★★★★☆</span> (56)</div>
+          <p class="prod-name">Kit Manicura Profesional 10 piezas</p>
+          <p class="prod-desc" style="display:none;">Set completo con esmalte gel, base, top coat y herramientas profesionales.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-now">$42.99</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod reveal d3">
+        <div class="prod-thumb pth-1">
+          <span>🪞</span>
+          <span class="prod-label lb-off">−30%</span>
+          <button class="prod-wish-btn">♡</button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat pcat-belleza">✨ Belleza</p>
+          <div class="prod-stars"><span class="stars-y">★★★★★</span> (201)</div>
+          <p class="prod-name">Paleta de Sombras 18 tonos Matte</p>
+          <p class="prod-desc" style="display:none;">18 tonos altamente pigmentados para looks de día y noche. Larga duración.</p>
+          <div class="prod-bottom">
+            <div class="prod-price-block">
+              <span class="prod-price-old">$55.00</span>
+              <span class="prod-price-now">$38.50</span>
+            </div>
+            <button class="prod-cart-btn" onclick="window.location='pedido.html'">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pagination reveal">
+      <button class="pg-btn arrow">‹</button>
+      <button class="pg-btn on">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <span class="pg-dots">...</span>
+      <button class="pg-btn">10</button>
+      <button class="pg-btn arrow">›</button>
+    </div>
+  </main>
+</div>
+
+<script>
+function setView(type, btn) {
+  document.querySelectorAll('.vtbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const grid = document.getElementById('prodGrid');
+  if (type === 'list') {
+    grid.classList.add('list-view');
+    grid.querySelectorAll('.prod-desc').forEach(d => d.style.display = 'block');
+    grid.querySelectorAll('.prod-cart-btn').forEach(b => b.textContent = '🛒 Pedir');
+  } else {
+    grid.classList.remove('list-view');
+    grid.querySelectorAll('.prod-desc').forEach(d => d.style.display = 'none');
+    grid.querySelectorAll('.prod-cart-btn').forEach(b => b.textContent = '+');
+  }
+}
+document.querySelectorAll('.af-chip button').forEach(btn => {
+  btn.addEventListener('click', function() { this.closest('.af-chip').remove(); });
+});
+function showToast(msg) {
+  let t = document.getElementById('filterToast');
+  if (!t) { t = document.createElement('div'); t.id = 'filterToast'; t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:12px 24px;border-radius:12px;font-size:.82rem;font-weight:600;z-index:999;transition:opacity 0.3s;'; document.body.appendChild(t); }
+  t.textContent = msg; t.style.opacity = '1';
+  setTimeout(() => { t.style.opacity = '0'; }, 2500);
+}
+document.querySelector('.btn-apply').addEventListener('click', function() {
+  const checked = [...document.querySelectorAll('.check-item input:checked')].map(i => i.nextElementSibling?.textContent || '');
+  showToast(checked.length ? `Filtros aplicados: ${checked.join(', ')}` : '✅ Filtros aplicados');
+});
+document.querySelector('.btn-clear').addEventListener('click', function() {
+  document.querySelectorAll('.check-item input').forEach(i => i.checked = false);
+  document.querySelectorAll('.af-chip').forEach(c => c.remove());
+  showToast('Filtros eliminados');
+});
+document.querySelectorAll('.pg-btn:not(.arrow)').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.pg-btn').forEach(b => b.classList.remove('on'));
+    this.classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('prod-wish-btn') || e.target.closest('.prod-wish-btn')) {
+    const btn = e.target.closest('.prod-wish-btn') || e.target;
+    const isWished = btn.textContent.trim() === '♥';
+    btn.textContent = isWished ? '♡' : '♥';
+    btn.style.color = isWished ? '' : 'var(--red)';
+    e.stopPropagation();
+  }
+});
+document.querySelector('.sort-select').addEventListener('change', function() {
+  showToast(`Ordenado por: ${this.options[this.selectedIndex].text}`);
+});
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
